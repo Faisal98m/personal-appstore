@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Audit Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('bank.static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <main class="dashboard-shell" data-category-options='{{ category_options | tojson }}' data-bank-base-url="{{ url_for('bank.index')[:-1] }}">
+        <header class="page-header">
+            <div>
+                <div class="eyebrow">Persistent transaction audit</div>
+                <h1>Bank Audit Dashboard</h1>
+            </div>
+            <div class="header-actions">
+                <a href="{{ url_for('bank.index') }}" class="button-secondary">Upload More CSVs</a>
+                <a href="{{ url_for('bank.export_csv') }}" class="button-primary">Export Transactions</a>
+            </div>
+        </header>
+
+        <section id="flashHost" class="flash-stack">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </section>
+
+        <section class="metrics-grid">
+            <article class="metric-card">
+                <span class="metric-label">Total In</span>
+                <strong id="totalIn" class="metric-value">&pound;0.00</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Total Out</span>
+                <strong id="totalOut" class="metric-value metric-negative">&pound;0.00</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Net</span>
+                <strong id="netValue" class="metric-value">&pound;0.00</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Transactions</span>
+                <strong id="transactionCount" class="metric-value">0</strong>
+            </article>
+        </section>
+
+        <section class="charts-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <h2>Monthly Cashflow</h2>
+                    <span class="badge">Income vs spend</span>
+                </div>
+                <canvas id="monthlyChart"></canvas>
+            </article>
+            <article class="panel">
+                <div class="panel-header">
+                    <h2>Cumulative Net</h2>
+                    <span class="badge">Running total</span>
+                </div>
+                <canvas id="cumulativeChart"></canvas>
+            </article>
+            <article class="panel">
+                <div class="panel-header">
+                    <h2>Spending by Category</h2>
+                    <span class="badge">Outgoing only</span>
+                </div>
+                <canvas id="categoryChart"></canvas>
+            </article>
+            <article class="panel split-panel">
+                <div>
+                    <div class="panel-header">
+                        <h2>Recurring Payments</h2>
+                        <span class="badge">3+ matches</span>
+                    </div>
+                    <div id="recurringList" class="list-stack"></div>
+                </div>
+                <div>
+                    <div class="panel-header">
+                        <h2>Insights</h2>
+                        <span class="badge">Auto generated</span>
+                    </div>
+                    <div id="insightsList" class="list-stack"></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header table-header">
+                <div>
+                    <h2>Transactions</h2>
+                    <p class="panel-subtext">Search, filter, and label records inline.</p>
+                </div>
+                <div class="filter-row">
+                    <input id="searchInput" type="search" placeholder="Search description">
+                    <select id="accountFilter">
+                        <option value="">All accounts</option>
+                    </select>
+                    <select id="directionFilter">
+                        <option value="all">All directions</option>
+                        <option value="in">Money in</option>
+                        <option value="out">Money out</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Account</th>
+                            <th>Amount</th>
+                            <th>Category</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsBody">
+                        <tr>
+                            <td colspan="7" class="empty-state">Loading transactions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination-row">
+                <button id="prevPage" class="button-secondary" type="button">Previous</button>
+                <span id="pageInfo" class="mono">Page 1</span>
+                <button id="nextPage" class="button-secondary" type="button">Next</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('bank.static', filename='app.js') }}"></script>
+</body>
+</html>

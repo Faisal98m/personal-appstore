@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Audit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('bank.static', filename='style.css') }}">
+</head>
+<body class="upload-body">
+    <main class="upload-shell">
+        <section class="upload-card">
+            <div class="eyebrow">Localhost audit dashboard</div>
+            <h1>Bank Statement Tracker</h1>
+            <p class="lead">
+                Upload one or more Nationwide or Starling CSV exports to build a persistent, deduplicated transaction history in SQLite.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-stack">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('bank.upload') }}" method="post" enctype="multipart/form-data" class="upload-form">
+                <label for="files" class="field-label">Select CSV files</label>
+                <input id="files" name="files" type="file" accept=".csv,text/csv" multiple required>
+
+                <div class="format-list">
+                    <div class="format-card">
+                        <span class="badge">Nationwide</span>
+                        <p>Date format: <code>11-Apr-25</code></p>
+                    </div>
+                    <div class="format-card">
+                        <span class="badge">Starling</span>
+                        <p>Date format: <code>11/04/2025</code></p>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button type="submit" class="button-primary">Import Statements</button>
+                    <a href="{{ url_for('bank.dashboard') }}" class="button-secondary">Open Dashboard</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
