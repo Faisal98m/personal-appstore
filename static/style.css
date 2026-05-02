@@ -1,0 +1,226 @@
+:root {
+  --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
+
+  --color-page: #090b10;
+  --color-panel: #121722;
+  --color-panel-hover: #171e2c;
+  --color-panel-muted: #0e1118;
+  --color-border: #263044;
+  --color-border-muted: #3a4050;
+  --color-text: #eef2f7;
+  --color-text-muted: #99a4b7;
+  --color-accent: #68e0b6;
+  --color-accent-strong: #91f5d0;
+  --color-beta: #82aaff;
+  --color-wip: #b8beca;
+  --color-button-text: #06100d;
+
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+
+  --radius-card: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 18px 50px rgb(0 0 0 / 0.24);
+  --max-width: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgb(104 224 182 / 0.11), transparent 34rem),
+    var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+.shell {
+  width: min(100% - var(--space-4), var(--max-width));
+  margin: 0 auto;
+  padding: var(--space-6) 0;
+}
+
+.portal-header {
+  max-width: 680px;
+  margin-bottom: var(--space-5);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: var(--space-3);
+  font-size: clamp(2.25rem, 8vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.intro {
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+  font-size: 1.08rem;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.app-card {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, var(--color-panel), #0f131c);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.app-card:hover {
+  border-color: rgb(104 224 182 / 0.55);
+  background: var(--color-panel-hover);
+  transform: translateY(-2px);
+}
+
+.app-card h2 {
+  margin-bottom: var(--space-2);
+  font-size: 1.45rem;
+  letter-spacing: 0;
+}
+
+.app-card p {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.card-topline {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  margin-bottom: var(--space-4);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.status-live {
+  color: var(--color-accent);
+}
+
+.status-beta {
+  color: var(--color-beta);
+}
+
+.status-wip {
+  color: var(--color-wip);
+}
+
+.launch-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-accent);
+  color: var(--color-button-text);
+  font: 700 0.95rem/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.launch-button:hover,
+.launch-button:focus-visible {
+  background: var(--color-accent-strong);
+}
+
+.launch-button:focus-visible {
+  outline: 3px solid rgb(104 224 182 / 0.35);
+  outline-offset: 3px;
+}
+
+.app-card-muted {
+  border-style: dashed;
+  border-color: var(--color-border-muted);
+  background: var(--color-panel-muted);
+  box-shadow: none;
+}
+
+.app-card-muted:hover {
+  border-color: var(--color-border-muted);
+  background: var(--color-panel-muted);
+  transform: none;
+}
+
+.launch-button-disabled,
+.launch-button-disabled:hover {
+  background: #2a303d;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .shell {
+    width: min(100% - var(--space-3), var(--max-width));
+    padding: var(--space-5) 0;
+  }
+
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-card {
+    min-height: 235px;
+    padding: var(--space-3);
+  }
+}
