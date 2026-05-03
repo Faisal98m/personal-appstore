@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 
 from bank import bank_bp, init_db as init_bank_db
+from gym import gym_bp
 
 
 def create_app():
@@ -10,8 +11,7 @@ def create_app():
 
     # Register future tool blueprints here.
     # Example:
-    # from gym.routes import gym_bp
-    # app.register_blueprint(gym_bp, url_prefix="/gym")
+    app.register_blueprint(gym_bp, url_prefix="/gym")
     app.register_blueprint(bank_bp, url_prefix="/bank")
 
     @app.route("/")
